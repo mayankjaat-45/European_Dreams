@@ -381,14 +381,20 @@ export default function EnquiryForm({
         response?._id ||
         "";
 
+      // Send GA4 generate_lead event through existing gtag function
+      if (window.gtag) {
+        window.gtag("event", "generate_lead", {
+          form_name: "study_in_italy_consultation",
+          enquiry_type: form.enquiryType,
+        });
+      }
+
+      // Also persist to dataLayer for other consumers
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: "generate_lead",
         form_name: "study_in_italy_consultation",
         enquiry_type: form.enquiryType,
-        lead_id: leadId,
-        traffic_source:
-          attribution.utmSource || (attribution.gclid ? "google" : "direct"),
       });
 
       document.getElementById("enquiry-form-heading")?.focus();
