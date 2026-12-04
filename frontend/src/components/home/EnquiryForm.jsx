@@ -666,18 +666,13 @@ export default function EnquiryForm({
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => {
-              window.dataLayer = window.dataLayer || [];
-
-              window.dataLayer.push({
-                event: "whatsapp_consultation_click",
-                form_name: "study_in_italy_consultation",
-                enquiry_type: form.enquiryType,
-                university_id: form.universityInterested,
-                university_name: selectedUniversity?.name || "",
-                course_id: form.courseInterested,
-                course_name:
-                  selectedCourse?.name || selectedCourse?.title || "",
-              });
+              if (window.gtag) {
+                window.gtag("event", "whatsapp_consultation_click", {
+                  contact_method: "whatsapp",
+                  button_location: "enquiry_form_whatsapp",
+                  page_path: window.location.pathname,
+                });
+              }
             }}
             className="
         inline-flex
