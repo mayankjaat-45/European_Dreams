@@ -644,6 +644,14 @@ export default function EnquiryForm({
       <button
         type="submit"
         disabled={submitting}
+        onClick={() => {
+          if (window.gtag) {
+            window.gtag("event", "consultation_form_click", {
+              button_location: "consultation_form_button",
+              page_path: window.location.pathname,
+            });
+          }
+        }}
         className="mt-7 inline-flex min-h-13 w-full items-center justify-center rounded-xl bg-primary px-7 py-3.5 font-bold text-white shadow-lg shadow-primary/20 transition hover:-translate-y-0.5 hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
       >
         {submitting ? "Submitting your enquiry..." : "Book Free Consultation"}
@@ -666,18 +674,13 @@ export default function EnquiryForm({
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => {
-              window.dataLayer = window.dataLayer || [];
-
-              window.dataLayer.push({
-                event: "whatsapp_consultation_click",
-                form_name: "study_in_italy_consultation",
-                enquiry_type: form.enquiryType,
-                university_id: form.universityInterested,
-                university_name: selectedUniversity?.name || "",
-                course_id: form.courseInterested,
-                course_name:
-                  selectedCourse?.name || selectedCourse?.title || "",
-              });
+              if (window.gtag) {
+                window.gtag("event", "whatsapp_consultation_click", {
+                  contact_method: "whatsapp",
+                  button_location: "enquiry_form_whatsapp",
+                  page_path: window.location.pathname,
+                });
+              }
             }}
             className="
         inline-flex
@@ -716,17 +719,12 @@ export default function EnquiryForm({
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => {
-          window.dataLayer = window.dataLayer || [];
-
-          window.dataLayer.push({
-            event: "topmate_consultation_click",
-            form_name: "study_in_italy_consultation",
-            enquiry_type: form.enquiryType,
-            university_id: form.universityInterested,
-            university_name: selectedUniversity?.name || "",
-            course_id: form.courseInterested,
-            course_name: selectedCourse?.name || selectedCourse?.title || "",
-          });
+          if (window.gtag) {
+            window.gtag("event", "topmate_booking_click", {
+              button_location: "topmate_booking_link",
+              page_path: window.location.pathname,
+            });
+          }
         }}
         className="
     mt-3
