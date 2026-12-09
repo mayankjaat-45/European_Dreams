@@ -473,7 +473,16 @@ export default async function ContactPage({ searchParams }) {
         focus-visible:ring-green-500
         focus-visible:ring-offset-2
       "
-              >
+                onClick={() => {
+                  if (window.gtag) {
+                    window.gtag("event", "whatsapp_consultation_click", {
+                      contact_method: "whatsapp",
+                      button_location: "contact_page_whatsapp",
+                      page_path: window.location.pathname,
+                    });
+                  }
+                }}
+                >
                 <MessageCircle size={19} />
                 Book Free Consultation on WhatsApp
               </a>

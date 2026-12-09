@@ -210,11 +210,18 @@ function FooterLink({ href, children }) {
     </li>
   );
 }
-
-function ContactDetail({ href, icon: Icon, label, value, external = false }) {
+function ContactDetail({
+  href,
+  icon: Icon,
+  label,
+  value,
+  external = false,
+  onClick,
+}) {
   const content = (
     <>
-      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/8 text-amber-400 transition group-hover:bg-amber-400 group-hover:text-slate-950">
+      <span
+        className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/8 text-amber-400 transition group-hover:bg-amber-400 group-hover:text-slate-950">
         <Icon />
       </span>
 
@@ -243,6 +250,7 @@ function ContactDetail({ href, icon: Icon, label, value, external = false }) {
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
       className={className}
+      onClick={onClick}
     >
       {content}
     </a>
@@ -379,6 +387,15 @@ export default async function Footer() {
                     label="WhatsApp"
                     value={whatsappNumber}
                     external
+                    onClick={() => {
+                      if (window.gtag) {
+                        window.gtag("event", "whatsapp_consultation_click", {
+                          contact_method: "whatsapp",
+                          button_location: "footer_whatsapp",
+                          page_path: window.location.pathname,
+                        });
+                      }
+                    }}
                   />
                 )}
 
