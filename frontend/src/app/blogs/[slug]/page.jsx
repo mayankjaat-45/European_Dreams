@@ -82,25 +82,15 @@ function buildBlogTitle(blog) {
   return truncate(base, 60);
 }
 
-function resolveBlogCanonicalUrl(blog, slug) {
-  const fallback = `${SITE_URL}/blogs/${blog.slug || slug}`;
-  const raw = blog.canonicalUrl?.trim();
-  if (!raw) return fallback;
+function resolveBlogPublicUrl(blog, slug) {
+  return `${SITE_URL}/blogs/${blog?.slug || slug}`;
+}
 
-  try {
-    const parsed = new URL(raw);
-    const site = new URL(SITE_URL);
-    if (
-      parsed.hostname.toLowerCase() === site.hostname.toLowerCase()
-    ) {
-      return raw;
-    }
-    return fallback;
-  } catch {
-    // Relative CMS paths are internal ΓÇö resolve them against the site URL
-    if (raw.startsWith("/")) return `${SITE_URL}${raw}`;
-    return fallback;
-  }
+function resolveBlogCanonicalUrl(blog, slug) {
+  // Public blog URLs are always slug-based. CMS canonicalUrl has been observed
+  // as a stale renamed path or a placeholder domain — never emit those.
+  // The page, JSON-LD, and breadcrumbs all self-reference the working URL.
+  return resolveBlogPublicUrl(blog, slug);
 }
 
 export async function generateMetadata({ params }) {

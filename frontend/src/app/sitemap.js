@@ -170,56 +170,17 @@ export default async function sitemap() {
       };
     });
 
+  // Blog public URLs are always slug-based. CMS canonicalUrl is not used for
+  // sitemap entries: observed values include placeholder domains and stale
+  // renamed paths. Slug keeps every published blog present exactly once.
   const blogPages = blogs
     .filter((item) => item.slug)
-    .map((item) => {
-      const canonical = item.canonicalUrl?.trim();
-
-      if (canonical) {
-        try {
-          const canonicalUrl = new URL(canonical);
-          const siteUrl = new URL(WEBSITE_URL);
-
-          const isInternal =
-            canonicalUrl.hostname.toLowerCase() ===
-            siteUrl.hostname.toLowerCase();
-
-          if (!isInternal) {
-            return null;
-          }
-
-          return {
-            url: canonical,
-            lastModified: item.updatedAt
-              ? new Date(item.updatedAt)
-              : undefined,
-            changeFrequency: "monthly",
-            priority: 0.7,
-          };
-        } catch {
-          // If canonical is not a valid absolute URL, treat relative paths as internal
-          if (canonical.startsWith("/")) {
-            return {
-              url: `${WEBSITE_URL}${canonical}`,
-              lastModified: item.updatedAt
-                ? new Date(item.updatedAt)
-                : undefined,
-              changeFrequency: "monthly",
-              priority: 0.7,
-            };
-          }
-          return null;
-        }
-      }
-
-      return {
-        url: `${WEBSITE_URL}/blogs/${item.slug}`,
-        lastModified: item.updatedAt ? new Date(item.updatedAt) : undefined,
-        changeFrequency: "monthly",
-        priority: 0.7,
-      };
-    })
-    .filter(Boolean);
+    .map((item) => ({
+      url: `${WEBSITE_URL}/blogs/${item.slug}`,
+      lastModified: item.updatedAt ? new Date(item.updatedAt) : undefined,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    }));
 
   return [
     ...staticPages,
